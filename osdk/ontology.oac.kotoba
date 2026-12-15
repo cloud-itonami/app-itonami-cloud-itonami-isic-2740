@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2740
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.electriclightingplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2740")
+  (:iri-base "https://itonami.cloud/ns/electric-lighting-plant-operations#")
+
+  (class :electric-lighting-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:electric-lighting-plant-operations/DomainGovernedArtifact])
+    (:primary-key :electric-lighting-plant-operations/entityId)
+    (:required [:electric-lighting-plant-operations/entityId :electric-lighting-plant-operations/productType :electric-lighting-plant-operations/quantity :electric-lighting-plant-operations/dielectricSafetyTestVoltage :electric-lighting-plant-operations/defectRate :electric-lighting-plant-operations/batchStartDate :electric-lighting-plant-operations/batchEndDate])
+    (:invariant "ProductionBatch.shipments.size > 0 implies ProductionBatch.testRecords.size > 0")
+    (:meaning "Ensures that every production batch has at least one associated safety test record before it can be linked to a shipment order."))
+
+  (class :electric-lighting-plant-operations/SafetyTestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:electric-lighting-plant-operations/DomainGovernedArtifact])
+    (:primary-key :electric-lighting-plant-operations/entityId)
+    (:required [:electric-lighting-plant-operations/entityId :electric-lighting-plant-operations/testType :electric-lighting-plant-operations/testResult :electric-lighting-plant-operations/testDate :electric-lighting-plant-operations/testBenchId :electric-lighting-plant-operations/hasSafetyConcern])
+    (:invariant "SafetyTestRecord.testBenchId references a TestBenchEquipment where isOperational = true")
+    (:meaning "Prevents safety tests from being recorded against a test bench that is not operational."))
+
+  (class :electric-lighting-plant-operations/TestBenchEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:electric-lighting-plant-operations/DomainGovernedArtifact])
+    (:primary-key :electric-lighting-plant-operations/entityId)
+    (:required [:electric-lighting-plant-operations/entityId :electric-lighting-plant-operations/benchName :electric-lighting-plant-operations/benchType :electric-lighting-plant-operations/lastMaintenanceDate :electric-lighting-plant-operations/nextScheduledMaintenance :electric-lighting-plant-operations/isOperational])
+    (:invariant "ShipmentOrder.isDelivered = true implies no SafetyConcernFlag.isResolved = false for the linked ProductionBatch")
+    (:meaning "Enforces that a shipment cannot be dispatched if any unresolved safety concern flag exists for the associated production batch."))
+
+  (class :electric-lighting-plant-operations/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:electric-lighting-plant-operations/DomainGovernedArtifact])
+    (:primary-key :electric-lighting-plant-operations/entityId)
+    (:required [:electric-lighting-plant-operations/entityId :electric-lighting-plant-operations/scheduledDate :electric-lighting-plant-operations/maintenanceType :electric-lighting-plant-operations/estimatedDurationMinutes :electric-lighting-plant-operations/isCompleted])
+    (:invariant "TestBenchEquipment.nextScheduledMaintenance - TestBenchEquipment.lastMaintenanceDate <= 90 days")
+    (:meaning "Guarantees that test bench maintenance intervals do not exceed the maximum allowed gap between scheduled maintenance dates."))
+
+  (class :electric-lighting-plant-operations/ShipmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:electric-lighting-plant-operations/DomainGovernedArtifact])
+    (:primary-key :electric-lighting-plant-operations/entityId)
+    (:required [:electric-lighting-plant-operations/entityId :electric-lighting-plant-operations/destinationRegion :electric-lighting-plant-operations/totalUnits :electric-lighting-plant-operations/shipDate :electric-lighting-plant-operations/isDelivered])
+    (:invariant "ProductionBatch.dielectricSafetyTestVoltage >= 1500 and ProductionBatch.dielectricSafetyTestVoltage <= 5000")
+    (:meaning "Validates that the dielectric safety test voltage recorded on a production batch falls within the acceptable range for the product type."))
+
+  (class :electric-lighting-plant-operations/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:electric-lighting-plant-operations/DomainGovernedArtifact])
+    (:primary-key :electric-lighting-plant-operations/entityId)
+    (:required [:electric-lighting-plant-operations/entityId :electric-lighting-plant-operations/concernDescription :electric-lighting-plant-operations/severityLevel :electric-lighting-plant-operations/flaggedDate :electric-lighting-plant-operations/isResolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A flag raised when a safety concern is identified during production or testing."))
+
+  (relation :electric-lighting-plant-operations/batchContainsTestRecord
+    (:from :electric-lighting-plant-operations/ProductionBatch)
+    (:to :electric-lighting-plant-operations/SafetyTestRecord)
+    (:foreign-key :electric-lighting-plant-operations/entityId))
+
+  (relation :electric-lighting-plant-operations/testRecordUsesBench
+    (:from :electric-lighting-plant-operations/SafetyTestRecord)
+    (:to :electric-lighting-plant-operations/TestBenchEquipment)
+    (:foreign-key :electric-lighting-plant-operations/entityId))
+
+  (relation :electric-lighting-plant-operations/benchHasMaintenance
+    (:from :electric-lighting-plant-operations/TestBenchEquipment)
+    (:to :electric-lighting-plant-operations/MaintenanceSchedule)
+    (:foreign-key :electric-lighting-plant-operations/entityId))
+
+  (relation :electric-lighting-plant-operations/batchLinkedToShipment
+    (:from :electric-lighting-plant-operations/ProductionBatch)
+    (:to :electric-lighting-plant-operations/ShipmentOrder)
+    (:foreign-key :electric-lighting-plant-operations/entityId))
+
+  (relation :electric-lighting-plant-operations/testRecordRaisedConcern
+    (:from :electric-lighting-plant-operations/SafetyTestRecord)
+    (:to :electric-lighting-plant-operations/SafetyConcernFlag)
+    (:foreign-key :electric-lighting-plant-operations/entityId))
+
+  (action :electric-lighting-plant-operations/log-production-batch
+    (:target :electric-lighting-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a production batch record with product type, quantity, and defect rate data."))
+
+  (action :electric-lighting-plant-operations/record-safety-test
+    (:target :electric-lighting-plant-operations/SafetyTestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a photometric or electrical-safety test result against a production batch."))
+
+  (action :electric-lighting-plant-operations/schedule-bench-maintenance
+    (:target :electric-lighting-plant-operations/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a maintenance schedule entry for a test bench or assembly equipment."))
+
+  (action :electric-lighting-plant-operations/flag-safety-concern
+    (:target :electric-lighting-plant-operations/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a safety concern flag with severity level and description for review by the plant operator."))
+
+  (action :electric-lighting-plant-operations/dispatch-shipment
+    (:target :electric-lighting-plant-operations/ShipmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an outbound shipment order linking a production batch to a destination."))
+
+)

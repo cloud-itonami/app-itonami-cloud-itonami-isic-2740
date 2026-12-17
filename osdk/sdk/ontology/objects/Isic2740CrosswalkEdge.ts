@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { TestBenchEquipment } from './TestBenchEquipment.js';
-import type { SafetyConcernFlag } from './SafetyConcernFlag.js';
+import type { Isic2740ConceptNode } from './Isic2740ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyTestRecord {
+export namespace Isic2740CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSafetyConcern'
-    | 'testBenchId'
-    | 'testDate'
-    | 'testResult'
-    | 'testType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly concernFlags: SafetyConcernFlag.ObjectSet;
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
-    readonly usedBenches: TestBenchEquipment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2740ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace SafetyTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace SafetyTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HasSafetyConcern'
+     *   display name: 'MappingRelation'
      */
-    readonly hasSafetyConcern: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestBenchId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly testBenchId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestResult'
+     *   display name: 'TargetConceptCode'
      */
-    readonly testResult: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestType'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly testType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace SafetyTestRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyTestRecord, SafetyTestRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2740CrosswalkEdge, Isic2740CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyTestRecord.Props = keyof SafetyTestRecord.Props,
-  > = $Osdk.Instance<SafetyTestRecord, OPTIONS, K>;
+    K extends keyof Isic2740CrosswalkEdge.Props = keyof Isic2740CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2740CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyTestRecord.Props = keyof SafetyTestRecord.Props,
+    K extends keyof Isic2740CrosswalkEdge.Props = keyof Isic2740CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyTestRecord extends $ObjectTypeDefinition {
+export interface Isic2740CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyTestRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2740CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyTestRecord.ObjectSet;
-    props: SafetyTestRecord.Props;
-    linksType: SafetyTestRecord.Links;
-    strictProps: SafetyTestRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SafetyTestRecord';
-    description: 'A record of photometric or electrical-safety testing performed on a production batch.';
-    displayName: 'Safety Test Record';
+    objectSet: Isic2740CrosswalkEdge.ObjectSet;
+    props: Isic2740CrosswalkEdge.Props;
+    linksType: Isic2740CrosswalkEdge.Links;
+    strictProps: Isic2740CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2740CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2740 concepts to external registries.';
+    displayName: 'ISIC-2740 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,30 @@ export interface SafetyTestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concernFlags: $ObjectMetadata.Link<SafetyConcernFlag, true>;
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
-      usedBenches: $ObjectMetadata.Link<TestBenchEquipment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2740ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface SafetyTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +217,33 @@ export interface SafetyTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSafetyConcern'
+       *   display name: 'MappingRelation'
        */
-      hasSafetyConcern: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestBenchId'
+       *   display name: 'OntologyVerificationState'
        */
-      testBenchId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      testDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestResult'
+       *   display name: 'TargetConceptCode'
        */
-      testResult: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestType'
+       *   display name: 'TargetSchemeCode'
        */
-      testType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface SafetyTestRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyTestRecord';
+    rid: 'ri.Isic2740CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyTestRecord = {
+export const Isic2740CrosswalkEdge = {
   type: 'object',
-  apiName: 'SafetyTestRecord',
+  apiName: 'Isic2740CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyTestRecord',
+    rid: 'ri.Isic2740CrosswalkEdge',
   },
-} satisfies SafetyTestRecord & { internalDoNotUseMetadata: { rid: string } } as SafetyTestRecord;
+} satisfies Isic2740CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2740CrosswalkEdge;

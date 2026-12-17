@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafetyTestRecord } from './SafetyTestRecord.js';
-import type { MaintenanceSchedule } from './MaintenanceSchedule.js';
+import type { Isic2740SchemeEntry } from './Isic2740SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TestBenchEquipment {
+export namespace Isic2740Receipt {
   export type PropertyKeys =
-    | 'benchName'
-    | 'benchType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceDate'
-    | 'nextScheduledMaintenance'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly maintenanceEntries: MaintenanceSchedule.ObjectSet;
-    readonly testRecord: $SingleLinkAccessor<SafetyTestRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2740SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BenchName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly benchName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BenchType'
-     */
-    readonly benchType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace TestBenchEquipment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace TestBenchEquipment {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'NextScheduledMaintenance'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nextScheduledMaintenance: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace TestBenchEquipment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TestBenchEquipment, TestBenchEquipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2740Receipt, Isic2740Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestBenchEquipment.Props = keyof TestBenchEquipment.Props,
-  > = $Osdk.Instance<TestBenchEquipment, OPTIONS, K>;
+    K extends keyof Isic2740Receipt.Props = keyof Isic2740Receipt.Props,
+  > = $Osdk.Instance<Isic2740Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestBenchEquipment.Props = keyof TestBenchEquipment.Props,
+    K extends keyof Isic2740Receipt.Props = keyof Isic2740Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TestBenchEquipment extends $ObjectTypeDefinition {
+export interface Isic2740Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TestBenchEquipment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2740Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TestBenchEquipment.ObjectSet;
-    props: TestBenchEquipment.Props;
-    linksType: TestBenchEquipment.Links;
-    strictProps: TestBenchEquipment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TestBenchEquipment';
-    description: 'A photometric or electrical-safety test bench used in the plant for quality verification.';
-    displayName: 'Test Bench Equipment';
+    objectSet: Isic2740Receipt.ObjectSet;
+    props: Isic2740Receipt.Props;
+    linksType: Isic2740Receipt.Links;
+    strictProps: Isic2740Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2740Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2740.';
+    displayName: 'ISIC-2740 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface TestBenchEquipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceEntries: $ObjectMetadata.Link<MaintenanceSchedule, true>;
-      testRecord: $ObjectMetadata.Link<SafetyTestRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2740SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BenchName'
+       *   display name: 'CanonicalTargetId'
        */
-      benchName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BenchType'
-       */
-      benchType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface TestBenchEquipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface TestBenchEquipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'ReceiptId'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextScheduledMaintenance'
+       *   display name: 'RepositoryAnchorId'
        */
-      nextScheduledMaintenance: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface TestBenchEquipment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TestBenchEquipment';
+    rid: 'ri.Isic2740Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TestBenchEquipment = {
+export const Isic2740Receipt = {
   type: 'object',
-  apiName: 'TestBenchEquipment',
+  apiName: 'Isic2740Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TestBenchEquipment',
+    rid: 'ri.Isic2740Receipt',
   },
-} satisfies TestBenchEquipment & { internalDoNotUseMetadata: { rid: string } } as TestBenchEquipment;
+} satisfies Isic2740Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2740Receipt;
